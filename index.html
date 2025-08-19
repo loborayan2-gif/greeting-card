@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Greeting Card 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 600px;
+      height: 400px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+      position: relative;
+    }
+
+    .card.open .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .card-front {
+      background: url("18bdf493-2997-458a-bd03-1f41de3a2626.png") no-repeat center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-front h1 {
+      font-size: 40px;
+      background: linear-gradient(90deg, red, orange, yellow, green, blue, violet);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 10px #fff;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff; }
+      to { text-shadow: 0 0 30px gold; }
+    }
+
+    .card-back {
+      background: #fff;
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-back h2 {
+      font-size: 35px;
+      color: deeppink;
+      animation: pulse 1.5s infinite;
+    }
+
+    .card-back p {
+      font-size: 20px;
+      color: purple;
+      margin-top: 10px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .images img {
+      width: 100px;
+      margin: 10px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    #confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: none;
+    }
+
+    .back-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background: deeppink;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: purple;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="card-inner">
+      <!-- Front of card -->
+      <div class="card-front">
+        <h1>🎉 Open Me 🎂</h1>
+      </div>
+
+      <!-- Inside of card -->
+      <div class="card-back">
+
+        <h2>Happy 50 th Birthday Mom 💖</h2>
+        <p>Dear <b> From your Son & Vikram Rayan & Daddy </b>,<br>
+        Wishing you a day filled with love, laughter, and joy.  
+        You are the heart of our family and today we celebrate YOU!  
+        <br><br><i>Love you too Cat Wishing you a Very & HAPPY 50TH BIRTHDAY TO YOU💐</i></p>
+
+        <div class="images">
+          <img src="D:\Mom_birthday\images\4SHX (2).gif"alt="Cat gif">
+          <img src="D:\Mom_birthday\images\penguin.jpeg" alt="Penguin gif">
+          <img src="D:\Mom_birthday\images\5l03.gif" alt="Balloons">
+          <img src="D:\Mom_birthday\images\ZUiY.gif" alt="Stars">
+          <img src="D:\Mom_birthday\images\6ob.gif" alt="Cake">
+           
+        </div>
+        <button class="back-btn" onclick="location.href='index.html'">⬅ Back to Main Page</button>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+  <audio id="song" src="music\birthday-song.mp3.mp3.mp3"></audio>
+
+  <script>
+    const card = document.getElementById("card");
+    const song = document.getElementById("song");
+    const confetti = document.getElementById("confetti");
+    const ctx = confetti.getContext("2d");
+    let pieces = [];
+
+    card.addEventListener("click", () => {
+      card.classList.toggle("open");
+      song.play();
+      confetti.style.display = "block";
+      startConfetti();
+    });
+
+    function startConfetti() {
+      confetti.width = window.innerWidth;
+      confetti.height = window.innerHeight;
+      pieces = [];
+      for (let i = 0; i < 150; i++) {
+        pieces.push({
+          x: Math.random() * confetti.width,
+          y: Math.random() * confetti.height,
+          r: Math.random() * 10 + 5,
+          d: Math.random() * 10 + 5,
+          color: `hsl(${Math.random() * 360}, 100%, 50%)`
+        });
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, confetti.width, confetti.height);
+      pieces.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, p.r, 0, 2 * Math.PI);
+        ctx.fill();
+        p.y += p.d / 2;
+        if (p.y > confetti.height) p.y = -10;
+      });
+      requestAnimationFrame(updateConfetti);
+    }
+  </script>
+</body>
+</html>
+
